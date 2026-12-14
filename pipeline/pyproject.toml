@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "crux-lca"
+version = "0.0.1"
+description = "Crux: LCA 比較クレームの頑健性検証（Python 側：データ生成と比較実装）"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+z3 = ["z3-solver>=4.12"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["crux_pipeline*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,11 @@
+# Lean
+.lake/
+
+# Python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.venv/
+
+# 取得したデータは再配布しない（設計書 §10 ライセンス方針）
+data/

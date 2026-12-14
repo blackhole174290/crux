@@ -40,3 +40,11 @@ def test_lean_bounds_match_python():
 def test_same_conclusions_as_lean():
     assert check(make_claim(), LEAN_KLO).holds  # holds_klo
     assert not check(make_claim(), LEAN_KHI).holds  # fails_khi
+
+
+def test_used_bounds_match_lean_deps():
+    # Lean の #deps holds_klo：使用した仮定 [h_n_lb, h_d_ub, h_pest_lb]
+    r = check(make_claim(), LEAN_KLO)
+    assert set(r.used_bounds) == {(KN, "lb"), (KD, "ub")}
+    assert r.hole_assumptions == ["pesticide"]
+    assert r.cancelled == [KE]  # 灌水電力の境界はどちらも使わない

@@ -25,10 +25,17 @@ open Crux Crux.Example
 
 /-! ## linarith の挙動確認 -/
 
-/-- 上限だけで足りる不等式に、下限 `h_lb` も渡したとき、`linarith` は参照するか。 -/
+/-- 上限だけで足りる不等式に下限 `h_lb` も渡しても、`linarith` は `h_lb` を参照しない
+    （Lean 4.36.0 / Mathlib v4.36.0 で確認）。 -/
 theorem linPlain (q : Rat) (h_lb : 26/10 ≤ q) (h_ub : q ≤ 28/10) : q * 2 ≤ 56/10 := by
   linarith
 
+/--
+info: Crux.Proofs.Example.linPlain
+  使用した仮定: [h_ub]
+  使用しなかった仮定: [h_lb]
+-/
+#guard_msgs in
 #deps linPlain
 
 /-! ## 成立定理（k_lo、外向き丸め） -/
@@ -47,6 +54,12 @@ theorem holds_klo (p : Params)
     List.sum_cons, List.sum_nil]
   linarith
 
+/--
+info: Crux.Proofs.Example.holds_klo
+  使用した仮定: [h_n_lb, h_d_ub, h_pest_lb]
+  使用しなかった仮定: [h_n_ub, h_d_lb, h_e_lb, h_e_ub]
+-/
+#guard_msgs in
 #deps holds_klo
 
 /-- 同じ定理を `crux_min` で証明し、極小な仮定だけを残す。 -/
@@ -63,6 +76,12 @@ theorem holds_klo_min (p : Params)
     List.sum_cons, List.sum_nil]
   crux_min linarith
 
+/--
+info: Crux.Proofs.Example.holds_klo_min
+  使用した仮定: [h_n_lb, h_d_ub, h_pest_lb]
+  使用しなかった仮定: [h_n_ub, h_d_lb, h_e_lb, h_e_ub]
+-/
+#guard_msgs in
 #deps holds_klo_min
 
 /-! ## 反例定理（k_hi、内向き丸め） -/

@@ -12,6 +12,8 @@ dependencies = []
 [project.optional-dependencies]
 z3 = ["z3-solver>=4.12"]
 dev = ["pytest>=8"]
+# Agribalyse 3.2 Core から比較データを作るとき（pipeline/agribalyse/）
+agribalyse = ["bw2calc>=2", "bw_processing>=1", "numpy"]
 
 [tool.setuptools.packages.find]
 include = ["crux_pipeline*"]

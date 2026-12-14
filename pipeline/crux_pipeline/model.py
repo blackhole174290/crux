@@ -26,7 +26,11 @@ class Convention:
 
 @dataclass(frozen=True)
 class Factor:
-    """対数正規分布で表した係数。幾何平均 gmean と幾何標準偏差 gsd（> 1）。"""
+    """対数正規分布で表した係数。幾何平均 gmean と幾何標準偏差 gsd（>= 1）。
+
+    gmean は負でもよい（土壌への炭素貯留のように換算係数が負の項）。その場合は
+    絶対値が対数正規に従うとみなし、区間の上下を入れ替える。
+    """
 
     gmean: Fraction
     gsd: Fraction

@@ -32,7 +32,8 @@ def rational_bounds(factors: dict[FactorKey, Factor], k: float, outward: bool) -
     out: Bounds = {}
     for key, f in factors.items():
         m, g = float(f.gmean), float(f.gsd)
-        lo_f, hi_f = m / g**k, m * g**k
+        # 負の係数（土壌への炭素貯留など）では、÷GSD^k と ×GSD^k の大小が入れ替わる
+        lo_f, hi_f = sorted((m / g**k, m * g**k))
         if outward:
             out[key] = (_round(lo_f, up=False), _round(hi_f, up=True))
         else:

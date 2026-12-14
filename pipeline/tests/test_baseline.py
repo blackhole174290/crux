@@ -84,3 +84,24 @@ def test_z3_agrees_with_baseline():
     holds, core = check_z3(claim, rational_bounds(FACTORS, 2.0, outward=True))
     assert holds
     assert "lb:example:fert-N" in core and "ub:example:diesel" in core
+
+
+def test_negative_factor_bounds_are_ordered():
+    k = FactorKey("example:soil-stock", "0", "FR")
+    b = rational_bounds({k: Factor(F(-2), F(12, 10))}, 2.0, outward=True)
+    lo, hi = b[k]
+    assert lo < hi < 0
+    assert lo <= F(-288, 100) and hi >= F(-2, 1) / F(144, 100)
+
+
+def test_hole_budget_threshold():
+    from crux_pipeline.baseline import hole_budget
+
+    claim = make_claim()
+    claim.a.holes["pesticide"] = F(3, 1000)  # A が 0.002 多く使う → 脅かす穴
+    b = rational_bounds(FACTORS, 0.0, outward=True)
+    hb = hole_budget(claim, b)
+    # 余裕 = 0.004·5.5 − 0.002·2.7 = 0.0166、反転値 = 0.0166 / 0.002 = 8.3
+    assert hb.delta == {"pesticide": F(2, 1000)}
+    assert abs(float(hb.margin) - 0.0166) < 1e-6
+    assert abs(float(hb.threshold["pesticide"]) - 8.3) < 1e-3
